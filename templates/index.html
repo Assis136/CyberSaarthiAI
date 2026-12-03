@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSaarthi AI | Cyber Safety Command Center</title>
+
+<style>
+:root {
+    --bg: #080f1e;
+    --panel: #111d31;
+    --panel2: #162640;
+    --border: #263954;
+    --blue: #38bdf8;
+    --text: #f1f5f9;
+    --muted: #9aabc2;
+    --green: #4ade80;
+    --red: #fb7185;
+    --yellow: #fbbf24;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #0d192b;
+    border-bottom: 1px solid var(--border);
+    padding: 19px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    background: #123a5a;
+    border: 1px solid #23618c;
+    padding: 12px;
+    border-radius: 13px;
+    font-size: 25px;
+}
+
+.brand h1 {
+    color: var(--blue);
+    margin: 0;
+    font-size: 22px;
+}
+
+.brand p {
+    color: var(--muted);
+    margin: 5px 0 0;
+    font-size: 12px;
+}
+
+.status {
+    color: var(--green);
+    font-size: 13px;
+    background: #123326;
+    border: 1px solid #246044;
+    padding: 9px 13px;
+    border-radius: 20px;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 28px 20px;
+}
+
+.welcome { margin-bottom: 25px; }
+
+.welcome h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+}
+
+.welcome p {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.stat, .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.blue { color: var(--blue); }
+.red { color: var(--red); }
+.yellow { color: var(--yellow); }
+.green { color: var(--green); }
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.card { margin-bottom: 20px; }
+
+.card h3 {
+    color: #bae6fd;
+    margin: 0 0 16px;
+    font-size: 19px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #d7e5f5;
+    font-size: 14px;
+}
+
+textarea, select {
+    width: 100%;
+    background: #091426;
+    border: 1px solid #344b69;
+    border-radius: 9px;
+    padding: 14px;
+    color: white;
+    font: inherit;
+    outline: none;
+}
+
+textarea {
+    min-height: 160px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+textarea:focus, select:focus {
+    border-color: var(--blue);
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover { opacity: 0.85; }
+
+button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.primary {
+    background: #0284c7;
+    color: white;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.secondary {
+    background: #203a59;
+    color: #d9efff;
+}
+
+.samples {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 13px;
+}
+
+.samples button {
+    background: #1b304b;
+    color: #b9d9f2;
+    font-size: 12px;
+    padding: 9px 11px;
+}
+
+.message {
+    color: var(--yellow);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.result {
+    display: none;
+    margin-top: 20px;
+}
+
+.risk {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+    background: #334155;
+}
+
+.HIGH { background: #641e2b; color: #fecdd3; }
+.MEDIUM { background: #65400c; color: #fde68a; }
+.LOW { background: #14532d; color: #bbf7d0; }
+
+.result-section {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    margin-top: 17px;
+}
+
+.result-section h4 {
+    color: var(--blue);
+    margin: 0 0 9px;
+}
+
+.result-section p {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    color: #d4dfed;
+    margin: 0;
+}
+
+.result-list {
+    padding-left: 22px;
+    margin: 0;
+    color: #d4dfed;
+    line-height: 1.8;
+}
+
+.result-list li { margin-bottom: 7px; }
+
+.complaint {
+    background: #091426;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 15px;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    color: #d4dfed;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.history-item {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+}
+
+.history-item:last-child { border-bottom: none; }
+
+.history-item strong {
+    color: #c7eaff;
+    font-size: 14px;
+}
+
+.history-item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.history-item small {
+    color: #7389a5;
+}
+
+.reminder {
+    line-height: 1.8;
+    color: #c3d1e3;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #71839c;
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+}
+
+@media(max-width: 850px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .workspace { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 480px) {
+    main { padding: 20px 13px; }
+    .stats { gap: 9px; }
+    .stat { padding: 14px; }
+    .stat-value { font-size: 24px; }
+    .welcome h2 { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo">🛡️</div>
+        <div>
+            <h1>CyberSaarthi AI</h1>
+            <p>Personal AI Cyber-Safety Assistant</p>
+        </div>
+    </div>
+    <div class="status">● AI SYSTEM READY</div>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>Cyber Safety Command Center</h2>
+        <p>Understand suspicious messages, identify warning signs and take safer digital actions.</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-label">TOTAL INCIDENTS</div>
+            <div class="stat-value blue" id="totalCount">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">HIGH RISK</div>
+            <div class="stat-value red" id="highCount">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">MEDIUM RISK</div>
+            <div class="stat-value yellow" id="mediumCount">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">LOW RISK</div>
+            <div class="stat-value green" id="lowCount">0</div>
+        </div>
+    </section>
+
+    <section class="workspace">
+
+        <div>
+            <section class="card">
+                <h3>🔍 AI Incident Analyzer</h3>
+
+                <p class="reminder">
+                    Paste a suspicious message or describe a cyber incident.
+                    CyberSaarthi AI will examine it and provide practical guidance.
+                </p>
+
+                <label for="incident">Suspicious message or incident</label>
+
+                <textarea id="incident" maxlength="10000"
+                    placeholder="Paste a suspicious SMS, WhatsApp message, email or describe a cyber incident..."></textarea>
+
+                <label for="language">Analysis language</label>
+
+                <select id="language">
+                    <option>English</option>
+                    <option>Kannada</option>
+                    <option>Hindi</option>
+                </select>
+
+                <button class="primary" id="analyzeBtn" onclick="analyzeIncident()">
+                    🛡️ Analyze with CyberSaarthi AI
+                </button>
+
+                <p class="message" id="status" aria-live="polite"></p>
+
+                <div class="samples">
+                    <button onclick="fillSample('bank')">Bank KYC example</button>
+                    <button onclick="fillSample('job')">Job scam example</button>
+                    <button onclick="fillSample('normal')">Normal message</button>
+                </div>
+            </section>
+
+            <section class="card result" id="result">
+                <h3>📋 Complete AI Analysis Report</h3>
+
+                <p><strong>Possible Scam Type:</strong> <span id="scamType"></span></p>
+
+                <p style="margin:15px 0">
+                    <strong>Risk Level:</strong>
+                    <span id="riskLevel" class="risk"></span>
+                </p>
+
+                <div class="result-section">
+                    <h4>1. AI Explanation</h4>
+                    <p id="explanation"></p>
+                </div>
+
+                <div class="result-section">
+                    <h4>2. Warning Signs Detected</h4>
+                    <ul class="result-list" id="warningSigns"></ul>
+                </div>
+
+                <div class="result-section">
+                    <h4>3. Immediate Safety Steps</h4>
+                    <ul class="result-list" id="safetySteps"></ul>
+                </div>
+
+                <div class="result-section">
+                    <h4>4. Evidence to Preserve</h4>
+                    <ul class="result-list" id="evidence"></ul>
+                </div>
+
+                <div class="result-section">
+                    <h4>5. Reporting Checklist</h4>
+                    <ul class="result-list" id="reporting"></ul>
+                </div>
+
+                <div class="result-section">
+                    <h4>6. Complaint Draft</h4>
+                    <div class="complaint" id="complaintDraft"></div>
+
+                    <button class="secondary" style="margin-top:12px"
+                        onclick="copyComplaint()">
+                        Copy Complaint Draft
+                    </button>
+
+                    <p class="message" id="copyStatus"></p>
+                </div>
+            </section>
+        </div>
+
+        <div>
+            <section class="card">
+                <h3>📊 Incident History</h3>
+
+                <button class="secondary" onclick="loadHistory()">
+                    ↻ Refresh History
+                </button>
+
+                <div id="history" style="margin-top:12px">
+                    <p class="reminder">Loading incident history...</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3>🔐 Cyber Safety Center</h3>
+
+                <p class="reminder">
+                    <strong>Never share:</strong><br>
+                    • OTP or UPI PIN<br>
+                    • Banking passwords<br>
+                    • Card security details<br>
+                    • Remote access to your device
+                </p>
+
+                <div class="result-section">
+                    <h4>Received a suspicious message?</h4>
+                    <p class="reminder">
+                        Stop before clicking links or transferring money.
+                        Verify the sender independently and preserve relevant evidence.
+                    </p>
+                </div>
+
+                <div class="result-section">
+                    <h4>India cybercrime reporting</h4>
+                    <p class="reminder">
+                        For suspected financial cyber fraud, contact 1930 promptly
+                        or visit the official National Cyber Crime Reporting Portal.
+                    </p>
+
+                    <button class="secondary"
+                        onclick="window.open('https://cybercrime.gov.in/','_blank')">
+                        Visit Official Portal ↗️
+                    </button>
+                </div>
+            </section>
+        </div>
+
+    </section>
+
+    <section class="card">
+        <h3>About CyberSaarthi AI</h3>
+        <p class="reminder">
+            An AI-powered cyber-safety assistant designed to help people
+            understand suspicious digital messages and make informed safety decisions.
+            AI results are guidance, not a confirmed fraud verdict.
+            Complaint drafts are not automatically submitted.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    CyberSaarthi AI | Built for a Safer Digital India
+</footer>
+
+<script>
+const samples = {
+    bank: "Your bank account will be blocked today. Update your KYC immediately by clicking this link and entering your ATM details.",
+    job: "Congratulations! You are selected for a work-from-home job. Earn Rs 5000 daily. Pay Rs 999 registration fee immediately.",
+    normal: "Hello everyone! Our college coding club meeting is scheduled for tomorrow at 10:00 AM in the seminar hall. Please bring your laptops."
+};
+
+function fillSample(type) {
+    document.getElementById("incident").value = samples[type];
+}
+
+function displayList(elementId, items) {
+    const list = document.getElementById(elementId);
+    list.replaceChildren();
+
+    const values = Array.isArray(items)
+        ? items
+        : (items ? [items] : []);
+
+    if (values.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "No information provided.";
+        list.appendChild(li);
+        return;
+    }
+
+    values.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = String(item);
+        list.appendChild(li);
+    });
+}
+
+async function analyzeIncident() {
+    const incident = document.getElementById("incident").value.trim();
+    const language = document.getElementById("language").value;
+    const status = document.getElementById("status");
+    const button = document.getElementById("analyzeBtn");
+
+    if (!incident) {
+        status.textContent = "Please enter a suspicious message first.";
+        return;
+    }
+
+    button.disabled = true;
+    status.textContent = "AI is analyzing your incident. Please wait...";
+    document.getElementById("result").style.display = "none";
+
+    try {
+        const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                incident_text: incident,
+                language: language
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || "Analysis failed.");
+        }
+
+        const result = data.analysis;
+
+        document.getElementById("scamType").textContent =
+            result.scam_type || "Not specified";
+
+        const risk = document.getElementById("riskLevel");
+        risk.textContent = result.risk_level || "UNKNOWN";
+        risk.className = "risk " + result.risk_level;
+
+        document.getElementById("explanation").textContent =
+            result.explanation || "No explanation provided.";
+
+        displayList("warningSigns", result.warning_signs);
+        displayList("safetySteps", result.safety_steps);
+        displayList("evidence", result.evidence_to_preserve);
+        displayList("reporting", result.reporting_checklist);
+
+        document.getElementById("complaintDraft").textContent =
+            result.complaint_draft || "No complaint draft available.";
+
+        document.getElementById("result").style.display = "block";
+        status.textContent = "Analysis completed successfully!";
+
+        await loadHistory();
+
+    } catch (error) {
+        status.textContent = error.message;
+    } finally {
+        button.disabled = false;
+    }
+}
+
+async function loadHistory() {
+    const history = document.getElementById("history");
+
+    try {
+        const response = await fetch("/api/history");
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || "Could not load history.");
+        }
+
+        const records = data.history || [];
+
+        document.getElementById("totalCount").textContent = records.length;
+        document.getElementById("highCount").textContent =
+            records.filter(item => item.risk_level === "HIGH").length;
+        document.getElementById("mediumCount").textContent =
+            records.filter(item => item.risk_level === "MEDIUM").length;
+        document.getElementById("lowCount").textContent =
+            records.filter(item => item.risk_level === "LOW").length;
+
+        history.replaceChildren();
+
+        if (records.length === 0) {
+            history.textContent = "No previous incidents found.";
+            return;
+        }
+
+        records.forEach(item => {
+            const entry = document.createElement("div");
+            entry.className = "history-item";
+
+            const title = document.createElement("strong");
+            title.textContent =
+                (item.scam_type || "Unknown incident") +
+                " — " + (item.risk_level || "UNKNOWN");
+
+            const details = document.createElement("p");
+            details.textContent = item.incident_text;
+
+            const date = document.createElement("small");
+            date.textContent = item.created_at || "";
+
+            entry.append(title, details, date);
+            history.appendChild(entry);
+        });
+
+    } catch (error) {
+        history.textContent = error.message;
+    }
+}
+
+async function copyComplaint() {
+    const complaint = document.getElementById("complaintDraft").textContent;
+    const status = document.getElementById("copyStatus");
+
+    try {
+        await navigator.clipboard.writeText(complaint);
+        status.textContent = "Complaint draft copied successfully.";
+    } catch (error) {
+        status.textContent =
+            "Copy unavailable. Please select and copy the text manually.";
+    }
+}
+
+loadHistory();
+</script>
+
+</body>
+</html>
