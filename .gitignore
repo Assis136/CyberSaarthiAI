@@ -4,4 +4,8 @@ _pycache_/
 *.py[cod]
 instance/
 cybersaarthi.db
+*.db
 .pytest_cache/
+templates/check.js
+templates/index_backup.html
+__pycache__/
